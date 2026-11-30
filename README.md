@@ -1,6 +1,5 @@
-# Simple DSP Engine
 
-A modular audio engine in plain C++. You give it a WAV file and a small text file that describes a graph of DSP blocks. It processes the audio block by block (1024 samples at a time, like a real-time audio plugin) and writes a new WAV file.
+A modular audio engine in C++. Takes as input a WAV file and a small text file that describes a graph of DSP blocks. It processes the audio block by block and writes a new WAV file.
 
 ## Build (Windows, no CMake needed)
 
@@ -19,8 +18,6 @@ dspengine.exe input.wav output.wav examples\mastering.txt
 dspengine.exe none synth.wav examples\synth.txt
 dspengine.exe synth.wav fx.wav examples\effects.txt
 ```
-
-`none` means no input file: the graph makes its own sound (set `duration` in the graph file).
 
 ## Graph file
 
@@ -70,4 +67,3 @@ A block can only use blocks written above it, so the file order is the processin
 | `WavFile.cpp` | reads and writes WAV files |
 | `AudioBuffer.h` | multichannel audio: `data[channel][sample]` |
 
-Adding a block type: write a `processX` function (and `setupX` if it needs memory), add its name to the list in `isKnownType`, and add one line to `processBlock` (and `setupBlock`).
