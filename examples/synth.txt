@@ -1,0 +1,15 @@
+samplerate 48000
+channels 2
+duration 8
+tail 2
+
+block lead synth none wave saw n1 60 n2 64 n3 67 n4 72 n5 67 n6 64 step 0.25 attack 5 decay 120 sustain 0.4 release 200 level -14
+block bass synth none wave square n1 36 n2 36 n3 43 n4 41 step 0.5 attack 5 decay 200 sustain 0.6 release 100 level -22
+block drone osc none wave triangle freq 130.8 level -30
+block tone iir lead+bass+drone type lowpass freq 1200 q 2
+block echo delay tone time 375 feedback 0.35 mix 0.3
+block room reverb echo decay 1.5 mix 0.25
+block limit limiter room
+output limit
+
+change 4.0 tone freq 4000

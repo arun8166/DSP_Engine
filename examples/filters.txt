@@ -1,0 +1,13 @@
+blocksize 1024
+
+block lp fir input type lowpass freq 3000 taps 101
+block band fir input type bandpass freq 300 freq2 3400 taps 201
+block notch iir band type notch freq 1000 q 5
+block smooth tf notch b0 0.1 a0 1 a1 -0.9
+block meter analyzer smooth file filters_spectrum.csv
+output meter
+
+response lp fir_lowpass.csv
+response band fir_bandpass.csv
+response notch notch.csv
+response smooth onepole.csv

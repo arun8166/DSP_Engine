@@ -1,0 +1,13 @@
+blocksize 1024
+
+block hp iir input type highpass freq 40 q 0.707
+block tone eq hp low 2 mid -1 high 3
+block comp compressor tone threshold -18 ratio 3 attack 10 release 150 makeup 3
+block limit limiter comp
+block meter analyzer limit file mastering_spectrum.csv
+output meter
+
+change 4.0 tone high 6
+
+response hp highpass_response.csv
+response tone eq_response.csv

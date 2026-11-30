@@ -1,0 +1,12 @@
+blocksize 1024
+tail 3
+
+block chorus chorus input rate 0.8 depth 3 delay 15 mix 0.5
+block echo delay chorus time 350 feedback 0.4 mix 1
+block room reverb chorus decay 1.5 mix 1
+block wet gain echo+room gain -10
+block mixbus gain chorus+wet gain -2
+block wobble tremolo mixbus rate 5 depth 0.3
+output wobble
+
+change 4.0 wobble depth 0.8
